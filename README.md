@@ -4,7 +4,7 @@ Repo này đăng các văn bản pháp lý của **CÔNG TY CỔ PHẦN TIXIMAX*
 
 | File | Nội dung | URL công khai |
 |---|---|---|
-| `index.html` | Chính sách quyền riêng tư — Tiximax Warehouse Scanner (song ngữ VI/EN) | https://it-tiximax-org.github.io/tiximax-legal/ |
+| `index.html` | Chính sách quyền riêng tư — Tiximax Warehouse Scanner (ba thứ tiếng VI/EN/JA) | https://it-tiximax-org.github.io/tiximax-legal/ |
 
 ---
 
@@ -49,7 +49,7 @@ Sửa thẳng file HTML này sẽ khiến **app nói một đằng, link Google 
 
 ```bash
 # trong repo TIXIMAX-MOBILE-SCANNER
-1. Sửa constants/privacyPolicy.ts   (cả bản VI lẫn EN)
+1. Sửa constants/privacyPolicy.ts   (đủ cả ba bản VI / EN / JA)
 2. node scripts/make-privacy-policy-html.js
 3. npm test                          # test sẽ đỏ nếu quên bước 2
 4. Copy store/privacy-policy.html → repo này, đổi tên thành index.html
@@ -57,3 +57,19 @@ Sửa thẳng file HTML này sẽ khiến **app nói một đằng, link Google 
 ```
 
 Nhớ sửa cả `PRIVACY_POLICY_UPDATED` (ngày cập nhật) — Google và người dùng đều nhìn vào đó.
+
+---
+
+## ⚠️ Bước 4 rất dễ quên — và không có gì báo cho bạn biết
+
+Test tự động trong repo app chỉ canh được `constants/privacyPolicy.ts` và `store/privacy-policy.html`
+đồng bộ với nhau. Nó **không biết** repo này có được cập nhật hay không.
+
+Đã xảy ra thật, phát hiện ngày 11/08/2026: trang công khai đứng yên ở bản **17/07/2026** trong khi
+mã nguồn đã đi trước **hai đợt** — bản tiếng Nhật thêm ngày 07/08 chưa từng được đăng, và phần khai
+báo iOS thu âm thanh kèm video sửa ngày 10/08 cũng chưa lên.
+
+Hậu quả nếu để lâu: app nói một đằng, đường link mà Google và Apple đọc nói một nẻo. Với văn bản
+pháp lý, đó là mâu thuẫn không cãi được khi bị đối chiếu lúc xét duyệt.
+
+**Cứ sửa chính sách là phải làm luôn bước 4.** Không có bước 4 thì coi như chưa sửa gì cả.
